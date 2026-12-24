@@ -9,7 +9,7 @@ const V3 = 'https://api.modrinth.com/v3';
 const TOKEN = process.env.MODRINTH_TOKEN;
 const SLUG = (process.env.PROJECT_SLUG || '').toLowerCase();
 const NOMBRE = process.env.PROJECT_NAME || SLUG;
-const RESUMEN = (process.env.PROJECT_SUMMARY || 'MultiverseProgramming - High performance Paper 1.21.11 expansion for Slimefun4.').slice(0, 256);
+const RESUMEN = (process.env.PROJECT_SUMMARY || 'MultiverseProgramming - In-game Lua computers, autonomous turtles, and blueprint construction for Paper 26.2 / 1.21.11.').slice(0, 256);
 const ORG_PEDIDA = process.env.MODRINTH_ORG || '';
 
 if (!TOKEN) {
@@ -75,7 +75,7 @@ if (!proyecto) {
     server_side: 'required',
     project_type: 'mod',
     is_draft: true,
-    license_id: process.env.PROJECT_LICENSE || 'GPL-3.0-only',
+    license_id: process.env.PROJECT_LICENSE || 'LicenseRef-All-Rights-Reserved',
     source_url: `https://github.com/SlimefunNewHorizons/${SLUG}`,
     issues_url: `https://github.com/SlimefunNewHorizons/${SLUG}/issues`,
     discord_url: 'https://discord.gg/6M8cz86vN7',
@@ -113,6 +113,16 @@ if (process.env.GITHUB_OUTPUT) {
   appendFileSync(process.env.GITHUB_OUTPUT, `project_slug=${proyecto.slug}\n`);
 }
 console.log(`Proyecto en uso: ${proyecto.slug} (${proyecto.id})`);
+console.log(`Estado en Modrinth: ${proyecto.status || 'desconocido'}`);
+if (proyecto.moderator_message && proyecto.moderator_message.message) {
+  console.log('--- MENSAJE DEL MODERADOR DE MODRINTH ---');
+  console.log(proyecto.moderator_message.message);
+  if (proyecto.moderator_message.body) console.log(proyecto.moderator_message.body);
+  console.log('-----------------------------------------');
+}
+if (proyecto.license && proyecto.license.id && process.env.PROJECT_LICENSE && proyecto.license.id !== process.env.PROJECT_LICENSE) {
+  console.warn(`AVISO: Licencia en Modrinth (${proyecto.license.id}) difiere de PROJECT_LICENSE (${process.env.PROJECT_LICENSE}).`);
+}
 
 // --- Declaraciones de Contenido & Metadatos (Sección 5.9 y 4) -----------------------------
 try {
@@ -175,7 +185,7 @@ try {
   if (bannerFile && !tieneDestacada) {
     const bannerBytes = readFileSync(bannerFile);
     const titulo = encodeURIComponent(`${NOMBRE} - Overview & Features`);
-    const desc = encodeURIComponent(`Official gameplay and feature banner for ${NOMBRE} on Paper 1.21.11.`);
+    const desc = encodeURIComponent(`Official gameplay and feature banner for ${NOMBRE} on Paper 26.2 / 1.21.11.`);
     const r = await fetch(`${V2}/project/${proyecto.id}/gallery?ext=png&featured=true&title=${titulo}&description=${desc}`, {
       method: 'POST',
       headers: { ...cabeceras, 'Content-Type': 'image/png' },

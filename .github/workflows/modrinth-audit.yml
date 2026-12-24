@@ -1,0 +1,50 @@
+name: Audit Modrinth Project Status
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Modrinth project metadata and moderator message (read-only)
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID || 'qwNXDn8r' }}
+        run: |
+          node -e '
+            const id = process.env.MODRINTH_PROJECT_ID;
+            const token = process.env.MODRINTH_TOKEN;
+            if (!token) { console.error("Missing MODRINTH_TOKEN"); process.exit(1); }
+            (async () => {
+              const r = await fetch(`https://api.modrinth.com/v2/project/${encodeURIComponent(id)}`, {
+                headers: { Authorization: token, "User-Agent": "SlimefunNewHorizons/modrinth-audit" }
+              });
+              console.log("HTTP:", r.status);
+              const d = await r.json();
+              const summary = {
+                id: d.id,
+                slug: d.slug,
+                title: d.title,
+                status: d.status,
+                requested_status: d.requested_status,
+                project_type: d.project_type,
+                license: d.license,
+                categories: d.categories,
+                client_side: d.client_side,
+                server_side: d.server_side,
+                icon_url: d.icon_url,
+                gallery_count: Array.isArray(d.gallery) ? d.gallery.length : 0,
+                moderator_message: d.moderator_message,
+              };
+              const fs = require("fs");
+              const out = "```json\n" + JSON.stringify(summary, null, 2) + "\n```\n";
+              console.log(out);
+              if (process.env.GITHUB_STEP_SUMMARY) {
+                fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "### Modrinth Audit (" + id + ")\n\n" + out);
+              }
+            })();
+          '

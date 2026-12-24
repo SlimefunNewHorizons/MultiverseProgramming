@@ -25,7 +25,7 @@ Supports **Minecraft 1.21.11, 26.1 and 26.2** on **Paper / Purpur** with a singl
 [![Live Web Dashboard](https://img.shields.io/badge/Blueprint%20Nexus-Web%20Portal-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://slimefunnewhorizons.github.io/MultiverseProgramming/)
 [![Java](https://img.shields.io/badge/Java-21%20%7C%2025-orange?style=for-the-badge&logo=java)](https://www.oracle.com/java/)
 [![CoreProtect](https://img.shields.io/badge/CoreProtect-Audited-f59e0b?style=for-the-badge&logo=shield)](https://coreprotect.net/)
-[![License](https://img.shields.io/badge/License-GPL%203.0-blue?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-Sovereign%20(Chagui68)-blue?style=for-the-badge)](LICENSE)
 
 > 📖 **Wiki**: [English](wiki/en/Home.md) · [Español](wiki/es/Home.md)  
 > 🌐 **Web Portal**: [Launch Blueprint Nexus](https://slimefunnewhorizons.github.io/MultiverseProgramming/)
@@ -162,7 +162,7 @@ Comprehensive technical documentation is available for contributors, developers,
 mvn -q clean package
 ```
 
-The compiled shaded jar with all bundled dependencies (Luaj, shaded) will be generated in `target/MultiverseProgramming-1.0.8.jar`.
+The compiled shaded jar with all bundled dependencies (Luaj, shaded) will be generated in `target/MultiverseProgramming-1.2.2.jar`.
 
 ---
 
@@ -171,3 +171,12 @@ The compiled shaded jar with all bundled dependencies (Luaj, shaded) will be gen
 Copyright © 2026 [**Chagui68**](https://github.com/Chagui68) · [**DrakesCraft Labs**](https://github.com/SlimefunNewHorizons).
 
 This project is an **original sovereign creation** engineered by **Chagui68** for the DrakesCraft network. All intellectual authorship belongs to Chagui68. Commercial resale, repackaging in paid setups, or removing creator attribution is strictly prohibited.
+
+## Modrinth Content & AI Disclosure
+
+In accordance with Modrinth Content Rules (Section 6.1):
+
+- **Human Authorship:** Core architecture, Lua runtime, turtle engine, blueprint portal, and gameplay design are originally authored and maintained by **Chagui68** (see [LICENSE](LICENSE) and [docs/UPSTREAM_ATTRIBUTION.md](docs/UPSTREAM_ATTRIBUTION.md)).
+- **No AI-Generated Media:** Project icons, banners, and gallery images are rendered from deterministic vector SVGs (no generative AI images).
+- **No Runtime AI Functionality:** This plugin does not integrate with, call, or depend on any LLM or generative AI service at runtime.
+- **Maintenance Assistance:** Minor porting notes, CI scripts, and documentation formatting may use AI-assisted review under direct human verification.
