@@ -12,7 +12,7 @@ Authors are taken from the repository history (GitHub contributors) and from the
 
 ## License
 
-- Declared license: **Sovereign Creation License — Chagui68 for DrakesCraft**. The upstream license text in [LICENSE](../LICENSE) is kept unchanged; modifications by DrakesCraft Labs are distributed under the same license.
+- Declared license: **GNU General Public License v3.0 (`GPL-3.0-only`)**. Authorship remains credited to **Chagui68**; see [LICENSE](../LICENSE) for the full license text.
 
 ## What we changed
 

@@ -75,7 +75,7 @@ if (!proyecto) {
     server_side: 'required',
     project_type: 'mod',
     is_draft: true,
-    license_id: process.env.PROJECT_LICENSE || 'LicenseRef-All-Rights-Reserved',
+    license_id: process.env.PROJECT_LICENSE || 'GPL-3.0-only',
     source_url: `https://github.com/SlimefunNewHorizons/${SLUG}`,
     issues_url: `https://github.com/SlimefunNewHorizons/${SLUG}/issues`,
     discord_url: 'https://discord.gg/6M8cz86vN7',

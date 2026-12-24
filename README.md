@@ -1,7 +1,7 @@
 <!-- credits:start -->
-> **Credits & license.** Port and maintenance by [JackStar6677-1](https://github.com/JackStar6677-1) and [DrakesCraft Labs](https://github.com/SlimefunNewHorizons). Original authors: [Chagui68](https://github.com/Chagui68). Upstream license: **Sovereign Creation License — Chagui68 for DrakesCraft** (see [LICENSE](LICENSE)). Details: [docs/UPSTREAM_ATTRIBUTION.md](docs/UPSTREAM_ATTRIBUTION.md) · Policy: [Rights & Attribution](https://github.com/SlimefunNewHorizons/.github/blob/main/RIGHTS_AND_ATTRIBUTION.md). Independent community project, not affiliated with or endorsed by the original authors or the official Slimefun team.
+> **Credits & license.** Port and maintenance by [JackStar6677-1](https://github.com/JackStar6677-1) and [DrakesCraft Labs](https://github.com/SlimefunNewHorizons). Original authors: [Chagui68](https://github.com/Chagui68). License: **GNU General Public License v3.0 (`GPL-3.0-only`)** (see [LICENSE](LICENSE)). Details: [docs/UPSTREAM_ATTRIBUTION.md](docs/UPSTREAM_ATTRIBUTION.md) · Policy: [Rights & Attribution](https://github.com/SlimefunNewHorizons/.github/blob/main/RIGHTS_AND_ATTRIBUTION.md). Independent community project, not affiliated with or endorsed by the original authors or the official Slimefun team.
 >
-> **Créditos y licencia.** Port y mantenimiento por [JackStar6677-1](https://github.com/JackStar6677-1) y [DrakesCraft Labs](https://github.com/SlimefunNewHorizons). Autores originales: [Chagui68](https://github.com/Chagui68). Licencia original: **Sovereign Creation License — Chagui68 for DrakesCraft**. Detalle en [docs/UPSTREAM_ATTRIBUTION.md](docs/UPSTREAM_ATTRIBUTION.md).
+> **Créditos y licencia.** Port y mantenimiento por [JackStar6677-1](https://github.com/JackStar6677-1) y [DrakesCraft Labs](https://github.com/SlimefunNewHorizons). Autores originales: [Chagui68](https://github.com/Chagui68). Licencia: **GNU General Public License v3.0 (`GPL-3.0-only`)**. Detalle en [docs/UPSTREAM_ATTRIBUTION.md](docs/UPSTREAM_ATTRIBUTION.md).
 <!-- credits:end -->
 
 <p align="center">
@@ -25,7 +25,7 @@ Supports **Minecraft 1.21.11, 26.1 and 26.2** on **Paper / Purpur** with a singl
 [![Live Web Dashboard](https://img.shields.io/badge/Blueprint%20Nexus-Web%20Portal-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://slimefunnewhorizons.github.io/MultiverseProgramming/)
 [![Java](https://img.shields.io/badge/Java-21%20%7C%2025-orange?style=for-the-badge&logo=java)](https://www.oracle.com/java/)
 [![CoreProtect](https://img.shields.io/badge/CoreProtect-Audited-f59e0b?style=for-the-badge&logo=shield)](https://coreprotect.net/)
-[![License](https://img.shields.io/badge/License-Sovereign%20(Chagui68)-blue?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-GPL%203.0-blue?style=for-the-badge)](LICENSE)
 
 > 📖 **Wiki**: [English](wiki/en/Home.md) · [Español](wiki/es/Home.md)  
 > 🌐 **Web Portal**: [Launch Blueprint Nexus](https://slimefunnewhorizons.github.io/MultiverseProgramming/)
@@ -170,7 +170,7 @@ The compiled shaded jar with all bundled dependencies (Luaj, shaded) will be gen
 
 Copyright © 2026 [**Chagui68**](https://github.com/Chagui68) · [**DrakesCraft Labs**](https://github.com/SlimefunNewHorizons).
 
-This project is an **original sovereign creation** engineered by **Chagui68** for the DrakesCraft network. All intellectual authorship belongs to Chagui68. Commercial resale, repackaging in paid setups, or removing creator attribution is strictly prohibited.
+This project is an original creation engineered by **Chagui68** for the DrakesCraft network, distributed under the **GNU General Public License v3.0 (`GPL-3.0-only`)** — see [LICENSE](LICENSE). All intellectual authorship credit belongs to **Chagui68**.
 
 ## Modrinth Content & AI Disclosure
 
