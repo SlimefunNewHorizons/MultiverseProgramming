@@ -10,41 +10,67 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch Modrinth project metadata and moderator message (read-only)
+      - name: Audit all Modrinth projects in organization (read-only)
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID || 'qwNXDn8r' }}
+          MODRINTH_ORG_ID: 19SCuZrp
         run: |
           node -e '
-            const id = process.env.MODRINTH_PROJECT_ID;
+            const fs = require("fs");
             const token = process.env.MODRINTH_TOKEN;
+            const orgId = process.env.MODRINTH_ORG_ID;
             if (!token) { console.error("Missing MODRINTH_TOKEN"); process.exit(1); }
+            const headers = { Authorization: token, "User-Agent": "SlimefunNewHorizons/modrinth-audit" };
             (async () => {
-              const r = await fetch(`https://api.modrinth.com/v2/project/${encodeURIComponent(id)}`, {
-                headers: { Authorization: token, "User-Agent": "SlimefunNewHorizons/modrinth-audit" }
-              });
-              console.log("HTTP:", r.status);
-              const d = await r.json();
-              const summary = {
-                id: d.id,
-                slug: d.slug,
-                title: d.title,
-                status: d.status,
-                requested_status: d.requested_status,
-                project_type: d.project_type,
-                license: d.license,
-                categories: d.categories,
-                client_side: d.client_side,
-                server_side: d.server_side,
-                icon_url: d.icon_url,
-                gallery_count: Array.isArray(d.gallery) ? d.gallery.length : 0,
-                moderator_message: d.moderator_message,
+              const r = await fetch(`https://api.modrinth.com/v3/organization/${encodeURIComponent(orgId)}/projects`, { headers });
+              console.log("ORG HTTP:", r.status);
+              const projects = await r.json();
+              if (!Array.isArray(projects)) {
+                console.log("Unexpected response:", JSON.stringify(projects).slice(0, 500));
+                process.exit(1);
+              }
+              const byStatus = {};
+              const flagged = [];
+              const dupes = [];
+              for (const p of projects) {
+                const st = p.status || "unknown";
+                byStatus[st] = (byStatus[st] || 0) + 1;
+                if (st !== "approved") {
+                  flagged.push({
+                    slug: p.slug,
+                    id: p.id,
+                    status: st,
+                    license: p.license ? p.license.id : null,
+                    gallery: Array.isArray(p.gallery) ? p.gallery.length : 0,
+                    mod_msg: p.moderator_message ? p.moderator_message.message : null,
+                  });
+                }
+                const vr = await fetch(`https://api.modrinth.com/v2/project/${encodeURIComponent(p.id)}/version`, { headers });
+                if (vr.ok) {
+                  const vers = await vr.json();
+                  const counts = {};
+                  for (const v of vers) {
+                    const vn = v.version_number || "?";
+                    counts[vn] = (counts[vn] || 0) + 1;
+                  }
+                  const dupEntries = Object.entries(counts).filter(([, c]) => c > 1);
+                  if (dupEntries.length > 0) {
+                    const extra = dupEntries.reduce((acc, [, c]) => acc + (c - 1), 0);
+                    dupes.push({ slug: p.slug, total: vers.length, extra_dupes: extra });
+                  }
+                }
+              }
+              dupes.sort((a, b) => b.extra_dupes - a.extra_dupes);
+              const report = {
+                total_projects: projects.length,
+                by_status: byStatus,
+                non_approved: flagged,
+                top_duplicate_versions: dupes.slice(0, 30),
               };
-              const fs = require("fs");
-              const out = "```json\n" + JSON.stringify(summary, null, 2) + "\n```\n";
+              const out = "```json\n" + JSON.stringify(report, null, 2) + "\n```\n";
               console.log(out);
               if (process.env.GITHUB_STEP_SUMMARY) {
-                fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "### Modrinth Audit (" + id + ")\n\n" + out);
+                fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "### Modrinth Org Audit (" + orgId + ")\n\n" + out);
               }
             })();
           '
