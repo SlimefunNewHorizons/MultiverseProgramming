@@ -171,12 +171,3 @@ The compiled shaded jar with all bundled dependencies (Luaj, shaded) will be gen
 Copyright © 2026 [**Chagui68**](https://github.com/Chagui68) · [**DrakesCraft Labs**](https://github.com/SlimefunNewHorizons).
 
 This project is an original creation engineered by **Chagui68** for the DrakesCraft network, distributed under the **GNU General Public License v3.0 (`GPL-3.0-only`)** — see [LICENSE](LICENSE). All intellectual authorship credit belongs to **Chagui68**.
-
-## Modrinth Content & AI Disclosure
-
-In accordance with Modrinth Content Rules (Section 6.1):
-
-- **Human Authorship:** Core architecture, Lua runtime, turtle engine, blueprint portal, and gameplay design are originally authored and maintained by **Chagui68** (see [LICENSE](LICENSE) and [docs/UPSTREAM_ATTRIBUTION.md](docs/UPSTREAM_ATTRIBUTION.md)).
-- **No AI-Generated Media:** Project icons, banners, and gallery images are rendered from deterministic vector SVGs (no generative AI images).
-- **No Runtime AI Functionality:** This plugin does not integrate with, call, or depend on any LLM or generative AI service at runtime.
-- **Maintenance Assistance:** Minor porting notes, CI scripts, and documentation formatting may use AI-assisted review under direct human verification.
