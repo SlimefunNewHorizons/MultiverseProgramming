@@ -168,6 +168,6 @@ The compiled shaded jar with all bundled dependencies (Luaj, shaded) will be gen
 
 ## 📄 License & Sovereign Authorship
 
-Copyright © 2026 [**Chagui68**](https://github.com/Chagui68) · [**DrakesCraft Labs**](https://github.com/SlimefunNewHorizons).
+Copyright © 2026–2027 [**Chagui68**](https://github.com/Chagui68) · [**DrakesCraft Labs**](https://github.com/SlimefunNewHorizons).
 
 This project is an original creation engineered by **Chagui68** for the DrakesCraft network, distributed under the **GNU General Public License v3.0 (`GPL-3.0-only`)** — see [LICENSE](LICENSE). All intellectual authorship credit belongs to **Chagui68**.
